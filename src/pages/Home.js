@@ -46,13 +46,13 @@ const Home = () => {
     try {
       setLoading(true);
       const response = await movieAPI.getPopular(1);
-      const results = response.data.data.results;
+      const results = response.data.data;
 
-      // 히어로 섹션용으로 상위 5개 영화 사용
+
       setHeroMovies(results.slice(0, 5));
-      // 나머지 영화들을 목록에 표시
       setMovies(results);
-      setHasMore(response.data.data.total_pages > 1);
+      setHasMore(response.data.total_pages > 1);
+
     } catch (err) {
       setError('영화 목록을 불러오는데 실패했습니다.');
       console.error(err);
@@ -65,10 +65,10 @@ const Home = () => {
     try {
       setLoadingMore(true);
       const response = await movieAPI.getPopular(page);
-      const results = response.data.data.results;
-
+      const results = response.data.data;
       setMovies((prevMovies) => [...prevMovies, ...results]);
-      setHasMore(page < response.data.data.total_pages);
+      setHasMore(page < response.data.total_pages);
+
     } catch (err) {
       console.error('추가 영화 로딩 실패:', err);
     } finally {
