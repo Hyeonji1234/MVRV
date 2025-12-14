@@ -16,8 +16,7 @@ const Popular = () => {
     try {
       setLoading(true);
       const response = await movieAPI.getTopRated();
-      setMovies(response.data.data);
-
+      setMovies(response.data.data.results);
     } catch (err) {
       setError('영화 목록을 불러오는데 실패했습니다.');
       console.error(err);
